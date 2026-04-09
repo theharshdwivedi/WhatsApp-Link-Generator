@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>WhatsApp Link Generator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fab fa-whatsapp"></i>
+        <h1>WhatsLink<span class="pro-badge">PRO</span></h1>
+      </div>
+      <p class="tagline">Generate instant chat links & QR codes</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="generator-card">
+      <!-- Phone Input Section -->
+      <div class="input-group">
+        <label for="phoneInput">
+          <i class="fas fa-phone-alt"></i> Phone Number
+        </label>
+        <div class="input-wrapper">
+          <span class="country-code-prefix">+</span>
+          <input type="tel" id="phoneInput" placeholder="Enter Number" inputmode="numeric" autocomplete="off">
+        </div>
+        <small class="hint">Include country code (e.g., 1 for US/Canada)</small>
+      </div>
+
+      <!-- Message Input Section -->
+      <div class="input-group">
+        <label for="messageInput">
+          <i class="fas fa-comment-dots"></i> Custom Message (optional)
+        </label>
+        <textarea id="messageInput" placeholder="Hey! I'd like to connect..." rows="2"></textarea>
+        <small class="hint">Message will be pre‑filled in WhatsApp</small>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <button id="generateBtn" class="btn btn-primary">
+          <i class="fas fa-magic"></i> Generate Link & QR
+        </button>
+        <button id="openWhatsAppBtn" class="btn btn-success" disabled>
+          <i class="fab fa-whatsapp"></i> Open Chat
+        </button>
+      </div>
+
+      <!-- Result Section (hidden until generation) -->
+      <div id="resultSection" class="result-section hidden">
+        <!-- Generated Link with Copy -->
+        <div class="link-display">
+          <label><i class="fas fa-link"></i> Your WhatsApp Link</label>
+          <div class="link-copy-group">
+            <input type="text" id="generatedLinkInput" readonly>
+            <button id="copyLinkBtn" class="btn-icon" title="Copy link">
+              <i class="far fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- QR Code Area -->
+        <div class="qr-section">
+          <div class="qr-header">
+            <h3><i class="fas fa-qrcode"></i> QR Code</h3>
+            <button id="downloadQrBtn" class="btn-outline" disabled>
+              <i class="fas fa-download"></i> Download PNG
+            </button>
+          </div>
+          <div id="qrContainer" class="qr-container">
+            <!-- QR code canvas will be injected here -->
+            <div id="qrPlaceholder" class="qr-placeholder">
+              <i class="fas fa-qrcode"></i>
+              <span>Generate to preview</span>
+            </div>
+          </div>
+          <small>Scan to open chat on mobile</small>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer with Social Links & Copyright -->
+    <footer class="app-footer">
+      <div class="footer-social">
+        <a href="https://github.com/theharshdwivedi" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/theharshdwivedi/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </div>
+      <p class="copyright">
+        © 2026 <span class="developer-name">Harsh Dwivedi</span>. All rights reserved.
+      </p>
+      <p class="built-with">
+        Happy <i class="fas fa-heart"></i> · Coding
+      </p>
+    </footer>
+  </div>
+
+  <!-- QR Code Library (qrcode-generator) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+/* -------------------------------
+   CSS Variables & Reset
+-------------------------------- */
+:root {
+  --bg-gradient: linear-gradient(145deg, #0b1a1e 0%, #13262b 100%);
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #b0c7d3;
+  --whatsapp-green: #25D366;
+  --whatsapp-dark: #128C7E;
+  --accent-blue: #34B7F1;
+  --success: #00a884;
+  --error: #ff4d4f;
+  --border-radius-card: 28px;
+  --border-radius-element: 16px;
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --transition: all 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------
+   Layout & Container
+-------------------------------- */
+.app-container {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 2.2rem;
+}
+
+.logo i {
+  color: var(--whatsapp-green);
+  filter: drop-shadow(0 4px 6px rgba(37, 211, 102, 0.3));
+}
+
+.logo h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, #fff, #e0f2e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pro-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--whatsapp-green);
+  color: #0b1a1e;
+  padding: 0.2rem 0.6rem;
+  border-radius: 40px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
+
+/* Main Card */
+.generator-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-card);
+  padding: 2rem 1.8rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+@media (max-width: 480px) {
+  body { padding: 0.75rem; }
+  .generator-card { padding: 1.5rem 1.2rem; }
+}
+
+/* Input Groups */
+.input-group {
+  margin-bottom: 1.75rem;
+}
+
+.input-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.input-group label i {
+  color: var(--whatsapp-green);
+  width: 1.2rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(10, 20, 25, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-element);
+  transition: var(--transition);
+  padding: 0 1rem;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--whatsapp-green);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15);
+}
+
+.country-code-prefix {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-right: 0.25rem;
+}
+
+input, textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.9rem 0;
+  font-size: 1.1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(176, 199, 211, 0.5);
+  font-weight: 400;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+  line-height: 1.4;
+  padding: 0.75rem 0;
+}
+
+.hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+  opacity: 0.8;
+}
+
+/* Action Buttons */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.8rem 0 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: var(--transition);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,0.1);
+  flex: 1 1 180px;
+}
+
+.btn-primary {
+  background: var(--whatsapp-green);
+  color: #0b1a1e;
+  border: none;
+  box-shadow: 0 6px 14px rgba(37, 211, 102, 0.25);
+}
+
+.btn-primary:hover {
+  background: #20b859;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(37, 211, 102, 0.35);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+  border: none;
+}
+
+.btn-success:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(0.5);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #008f6b;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--whatsapp-green);
+  color: var(--whatsapp-green);
+  padding: 0.6rem 1.2rem;
+  border-radius: 40px;
+  font-weight: 500;
+}
+
+.btn-outline:hover {
+  background: rgba(37, 211, 102, 0.1);
+}
+
+.btn-icon {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: var(--whatsapp-green);
+}
+
+/* Result Section */
+.result-section {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.8rem;
+  transition: opacity 0.3s;
+}
+
+.result-section.hidden {
+  display: none;
+}
+
+.link-display {
+  margin-bottom: 2rem;
+}
+
+.link-display label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.link-copy-group {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.link-copy-group input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  flex: 1;
+  font-family: monospace;
+}
+
+/* QR Section */
+.qr-section {
+  text-align: center;
+}
+
+.qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.qr-header h3 {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.qr-container {
+  background: white;
+  border-radius: 20px;
+  padding: 1.2rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#qrPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  width: 200px;
+  height: 200px;
+}
+
+#qrPlaceholder i {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+.qr-container canvas {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+}
+
+.qr-section small {
+  color: var(--text-secondary);
+}
+
+/* -------------------------------
+   Footer with Social & Copyright
+-------------------------------- */
+.app-footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.social-link:hover {
+  background: var(--whatsapp-green);
+  color: #0b1a1e;
+  border-color: var(--whatsapp-green);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(37, 211, 102, 0.3);
+}
+
+.copyright {
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.developer-name {
+  font-weight: 700;
+  color: var(--whatsapp-green);
+  letter-spacing: 0.3px;
+}
+
+.built-with {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.built-with i {
+  color: #ff4d6d;
+  font-size: 0.8rem;
+}
